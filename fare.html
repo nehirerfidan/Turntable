@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#3a3a3a">
+<title>Fare</title>
+<style>
+html,body{margin:0;height:100%;background:#3a3a3a;overflow:hidden}
+video{display:block;width:100%;height:100vh;height:100dvh;object-fit:contain}
+</style>
+</head>
+<body>
+<video src="fare.mp4" autoplay muted loop playsinline preload="auto" aria-label="Fare 360 derece dönen model"></video>
+<script>
+var v=document.querySelector('video');
+function play(){v.muted=true;var p=v.play();if(p)p.catch(function(){});}
+play();
+document.addEventListener('click',play);
+document.addEventListener('visibilitychange',function(){if(!document.hidden)play();});
+</script>
+</body>
+</html>
