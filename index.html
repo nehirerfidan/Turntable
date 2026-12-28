@@ -4,29 +4,52 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#3a3a3a">
-<title>Modeller</title>
+<title>360°</title>
 <style>
-body{margin:0;background:#3a3a3a;color:#fff;font:600 20px/1.3 system-ui,sans-serif}
-main{display:grid;grid-template-columns:1fr;max-width:1100px;margin:0 auto;padding-bottom:32px}
-@media(min-width:700px){main{grid-template-columns:1fr 1fr}}
-figure{margin:0;padding:8px 0 20px;text-align:center}
-video{display:block;width:100%;aspect-ratio:1;object-fit:contain}
+body{margin:0;background:#3a3a3a}
+main{max-width:1200px;margin:0 auto}
+section{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-bottom:28px}
+video{display:block;width:100%;aspect-ratio:1;object-fit:contain;cursor:pointer}
+.full,.big{grid-column:1/-1}
+.wide{aspect-ratio:16/9}
+@media(min-width:700px){section{grid-template-columns:repeat(3,1fr)}.full{grid-column:auto}.two{grid-template-columns:1fr 1fr}.one{grid-template-columns:1fr}.big{grid-column:1/-1}}
 </style>
 </head>
 <body>
 <main>
-<figure><a href="3_adam.html" aria-label="3. Adam tam ekran"><video src="3_adam.mp4" autoplay muted loop playsinline preload="auto"></video></a><figcaption>3. Adam</figcaption></figure>
-<figure><a href="adam2.html" aria-label="2. Adam tam ekran"><video src="adam2.mp4" autoplay muted loop playsinline preload="auto"></video></a><figcaption>2. Adam</figcaption></figure>
-<figure><a href="gazsor.html" aria-label="Gazsor tam ekran"><video src="gazsor.mp4" autoplay muted loop playsinline preload="auto"></video></a><figcaption>Gazsor</figcaption></figure>
-<figure><a href="fare.html" aria-label="Fare tam ekran"><video src="fare.mp4" autoplay muted loop playsinline preload="auto"></video></a><figcaption>Fare</figcaption></figure>
+<section>
+<video class="full" src="3_adam.mp4" muted loop playsinline preload="metadata"></video>
+<video class="" src="3_adam_rig.mp4" muted loop playsinline preload="metadata"></video>
+<video class="" src="3_adam_yuz_rigi.mp4" muted loop playsinline preload="metadata"></video>
+</section>
+<section>
+<video class="full" src="adam2.mp4" muted loop playsinline preload="metadata"></video>
+<video class="" src="adam2_rig.mp4" muted loop playsinline preload="metadata"></video>
+<video class="" src="adam2_yuz_rigi.mp4" muted loop playsinline preload="metadata"></video>
+</section>
+<section>
+<video class="full" src="gazsor.mp4" muted loop playsinline preload="metadata"></video>
+<video class="" src="gazsor_rig.mp4" muted loop playsinline preload="metadata"></video>
+<video class="" src="gazsor_yuz_rigi.mp4" muted loop playsinline preload="metadata"></video>
+</section>
+<section class="two">
+<video class="full" src="fare.mp4" muted loop playsinline preload="metadata"></video>
+<video class="full" src="fare_rig.mp4" muted loop playsinline preload="metadata"></video>
+</section>
+<section class="one">
+<video class="full wide" src="mekan.mp4" muted loop playsinline preload="metadata"></video>
+</section>
 </main>
 <script>
-var vs=[].slice.call(document.querySelectorAll('video'));
-function play(){vs.forEach(function(v){v.muted=true;var p=v.play();if(p)p.catch(function(){});});}
-play();
-document.addEventListener('touchend',play);
-document.addEventListener('visibilitychange',function(){if(!document.hidden)play();});
-window.addEventListener('pageshow',play);
+var vs=[].slice.call(document.querySelectorAll('video')),seen=[];
+function play(v){v.muted=true;var p=v.play();if(p)p.catch(function(){});}
+function resume(){seen.forEach(play);}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target,i=seen.indexOf(v);
+if(e.isIntersecting){if(i<0)seen.push(v);play(v);}else{if(i>=0)seen.splice(i,1);v.pause();}});},{rootMargin:'150px 0px'});
+vs.forEach(function(v){io.observe(v);v.addEventListener('click',function(){if(!v.classList.contains('full')||innerWidth>=700)v.classList.toggle('big');play(v);});});
+document.addEventListener('touchend',resume);
+document.addEventListener('visibilitychange',function(){if(!document.hidden)resume();});
+window.addEventListener('pageshow',resume);
 </script>
 </body>
 </html>
